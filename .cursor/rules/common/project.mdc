@@ -1,0 +1,46 @@
+---
+description: "Project-specific FastAPI journal conventions"
+alwaysApply: true
+---
+
+## Project Layout
+
+- Backend source lives in `backend/app/`.
+- Frontend source lives in `frontend/src/`.
+- Backend tests live in `tests/`.
+- Interview artifacts live in `docs/` and `specs/`.
+
+## Backend Rules
+
+- Every endpoint must define `response_model` when returning JSON.
+- Auth-protected routes must use `get_current_user`.
+- Keep router logic straightforward and readable.
+- Keep LLM integration isolated in `llm.py`.
+- Add `GET /health` for operational checks.
+
+## Security Rules
+
+- Never commit secrets.
+- Use environment variables for all secrets and API keys.
+- Do not return password hashes or raw secrets in responses.
+- Preserve ownership checks on entry and insight access.
+
+## Testing Rules
+
+- Practice TDD where practical: write or update tests before behavioral changes.
+- Keep backend test coverage at or above 70%.
+- Mock Gemini API calls in tests.
+- Ensure tests are independent and deterministic.
+
+## Frontend Rules
+
+- Use React functional components and hooks.
+- Keep API logic in `frontend/src/api/client.ts`.
+- Keep components small and explicit; avoid premature abstraction.
+- Use Tailwind utilities consistently for styling.
+
+## Workflow Rules
+
+- Follow `Brainstorm -> Plan -> Implement -> Verify` for major tasks.
+- Keep docs in sync with code changes.
+- Preserve traceability from requirement to test and QA artifacts.

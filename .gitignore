@@ -1,0 +1,99 @@
+# FastAPI Journal — .gitignore (PUBLIC RELEASE)
+# Aligned with LocalTravelSuggester_V2.0 public layout:
+# https://github.com/RAMKI-2002/LocalTravelSuggester_V2.0
+#
+# Tracks: source, tests, specs, openspec archive, public docs, minimal harness.
+# Excludes: secrets, local DB, build artifacts, interview prep, assessment inputs, ECC bulk.
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+*.log
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Runtime database (SQLite; created locally, never commit) ---
+*.db
+*.sqlite3
+journal.db
+backend/journal.db
+
+# --- Environment secrets — NEVER commit ---
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# --- Cloud / credential files (local CLI profiles) ---
+.aws/
+credentials.json
+*.pem
+
+# --- Node / Frontend (build output and dependencies) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.*
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Cursor local state ---
+.cursor/settings.json
+.cursor/ecc-install-state.json
+.cursor/hooks.json
+
+# --- Cursor / ECC (public release: project harness only) ---
+.cursor/*
+!.cursor/rules/
+!.cursor/skills/
+.cursor/rules/*
+!.cursor/rules/specify-rules.mdc
+!.cursor/rules/common/
+.cursor/rules/common/*
+!.cursor/rules/common/project.mdc
+.cursor/skills/*
+!.cursor/skills/test-writer/
+!.cursor/skills/test-writer/**
+
+# --- Spec Kit (generated cache only) ---
+.specify/memory/__pycache__/
+
+# --- OpenSpec legacy path (active archive lives under openspec/changes/archive/) ---
+openspec/archive/
+
+# --- Interview & assessment-only artifacts (local / internal — not for public repo) ---
+docs/interview/
+documents/
+
+# Internal assessment source prompts (not part of the public product story)
+AI_Dev_Lifecycle_Guide.md
+requirements_cursor_version_repo_updated.md
+Prompt_project.txt
+
+# Local uploads / scratch (never publish)
+uploads/

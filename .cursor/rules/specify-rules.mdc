@@ -1,0 +1,40 @@
+---
+alwaysApply: true
+---
+
+<!-- SPECKIT START -->
+## Project: FastAPI Journal
+
+**Stack:** FastAPI (Python 3.11+) + SQLModel/SQLite + Google Gemini + React (TypeScript) + Vite + Tailwind
+
+**Backend layout:** `backend/app/` — imported as `app.*` (see `pytest.ini` `pythonpath = backend`)
+
+**Key modules:**
+- `app/main.py` — FastAPI app, routers, `/health`, static frontend mount
+- `app/routers/auth.py`, `entries.py`, `insights.py`
+- `app/llm.py` — Gemini mood classification and weekly insights
+- `app/models.py`, `app/security.py`, `app/database.py`, `app/deps.py`
+
+**Frontend layout:** `frontend/src/` — React + TypeScript; API client in `api/client.ts`
+
+**Tests:** `tests/` at repo root; unit tests in `tests/services/`
+
+**Run commands (from repo root):**
+```powershell
+# Backend
+uvicorn app.main:app --reload --app-dir backend
+
+# Frontend dev
+cd frontend; npm run dev
+
+# Backend tests + coverage
+pytest --cov=app --cov-report=term-missing --cov-fail-under=70
+
+# Frontend tests + build
+cd frontend; npm run test; npm run build
+```
+
+**Primary artifacts:** Read `specs/journal/plan.md` and `specs/journal/tasks.md` for the current implementation plan. Constitution: `.specify/memory/constitution.md`.
+
+**Change management:** Proposals under `openspec/changes/`; completed changes archived to `openspec/changes/archive/`.
+<!-- SPECKIT END -->

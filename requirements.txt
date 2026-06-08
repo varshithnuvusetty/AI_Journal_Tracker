@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+python-multipart
+pyjwt
+slowapi
+python-dotenv
+httpx
+pytest
+pytest-asyncio
+pytest-cov
+structlog
